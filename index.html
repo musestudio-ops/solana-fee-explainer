@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Solana Transfer Fee Explainer — Build Station prototype</title>
+<style>body{font-family:system-ui,sans-serif;max-width:720px;margin:2rem auto;padding:0 1rem;line-height:1.5}label{display:block;margin:.8rem 0 .2rem}input,select{width:100%;padding:.5rem;font-size:1rem}.out{background:#f4f4f5;padding:1rem;border-radius:8px;margin-top:1rem}</style></head>
+<body>
+<h1>Solana Transfer Fee Explainer</h1>
+<p>A tiny open tool that shows what a Solana transfer actually costs — base fee, priority fee, and rent — in plain language. Built for the Superteam Vietnam Build Station Winter Challenge. Open source, no wallet connection, no tracking.</p>
+<label>Transfer amount (SOL)<input id="amt" type="number" value="1" step="0.1" min="0"></label>
+<label>Priority fee (micro-lamports per compute unit)<input id="pri" type="number" value="1000" step="100" min="0"></label>
+<label>Compute units (typical transfer ≈ 200–600)<input id="cu" type="number" value="400" step="50" min="1"></label>
+<label>SOL price (USD)<input id="px" type="number" value="150" step="1" min="0"></label>
+<div class="out" id="out"></div>
+<p><small>Base fee: 5,000 lamports per signature. Priority fee = micro-lamports × CU ÷ 1,000,000 lamports. Rent-exempt minimum for a basic account ≈ 0.00089 SOL (one-time, refundable on close). Estimates only — check live network conditions before sending.</small></p>
+<script>
+const f=()=>{const amt=+document.getElementById('amt').value||0,pri=+document.getElementById('pri').value||0,cu=+document.getElementById('cu').value||0,px=+document.getElementById('px').value||0;
+const base=5000, priLam=pri*cu/1e6, totalLam=base+priLam, totalSol=totalLam/1e9;
+document.getElementById('out').innerHTML=`<b>Base fee:</b> ${base.toLocaleString()} lamports<br><b>Priority fee:</b> ${priLam.toLocaleString()} lamports<br><b>Total fee:</b> ${totalSol.toFixed(9)} SOL ≈ $${(totalSol*px).toFixed(6)}<br><b>You send:</b> ${amt} SOL · <b>Fee share:</b> ${amt>0?(totalSol/amt*100).toFixed(4):'—'}%<br><b>Takeaway:</b> a standard transfer costs a fraction of a cent; priority fees matter only during congestion.`};
+document.querySelectorAll('input').forEach(i=>i.addEventListener('input',f));f();
+</script></body></html>
